@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{admin/layout/layout_admin.html}">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách danh mục</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body layout:fragment="content">
+    <section class="row">
+        <div class="col mt-4">
+            <div class="container my-3">
+                <a th:href="@{/admin/categories/add}" class="btn btn-success">Thêm mới danh mục</a>
+            </div>
+            <div class="card">
+                <div class="card-header">Danh sách danh mục</div>
+                <div class="card-body">
+                    <div th:if="${message != null}" class="alert alert-primary" role="alert">[[${message}]]</div>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Icon</th>
+                                <th>Tên danh mục</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="cate, status : ${categories}">
+                                <td th:text="${status.index + 1}"></td>
+                                <td>
+                                    <img height="60" width="80" th:src="@{'/images/category/' + ${cate.icon}}" alt="icon"/>
+                                </td>
+                                <td th:text="${cate.categoryName}"></td>
+                                <td>
+                                    <a th:href="@{/admin/categories/edit/{categoryId}(categoryId=${cate.categoryId})}" class="btn btn-sm btn-info">Sửa</a>
+                                    <a th:href="@{/admin/categories/delete/{categoryId}(categoryId=${cate.categoryId})}" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa?')">Xóa</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
+                        <tfoot>
+                            <tr>
+                                <th>STT</th>
+                                <th>Icon</th>
+                                <th>Tên danh mục</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+<script>
+    $(document).ready(function() {
+        $('#example').DataTable({
+            "paging": true,
+            "ordering": true,
+            "info": true,
+        });
+    });
+</script>
+</body>
+</html>
